@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { FONTS, allFontsUrl, cssStack, snippets, type FontItem, type FontCategory } from "@/lib/fonts";
+import { FONTS, fontsUrl, fontUrl, cssStack, snippets, type FontItem, type FontCategory } from "@/lib/fonts";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
