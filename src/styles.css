@@ -132,6 +132,24 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+:root {
+  --background: oklch(0.97 0.012 85);
+  --foreground: oklch(0.18 0.01 60);
+  --card: oklch(0.94 0.02 85);
+  --primary: oklch(0.6 0.2 35);
+  --primary-foreground: oklch(0.98 0.01 85);
+  --muted-foreground: oklch(0.48 0.02 60);
+  --border: oklch(0.85 0.02 80);
+  --code-bg: oklch(0.2 0.01 60);
+  --code-fg: oklch(0.92 0.03 85);
+}
+
+@theme inline {
+  --font-display: "Fraunces", serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -140,5 +158,29 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .field {
+    @apply border border-border bg-background px-3 py-2 font-mono text-sm outline-none focus:border-foreground;
+  }
+  .chip {
+    @apply border border-border px-3 py-1.5 font-mono text-xs transition-colors hover:border-foreground;
+  }
+  .chip-on {
+    @apply border-foreground bg-foreground text-background;
+  }
+  .tab {
+    @apply flex-1 px-3 py-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground;
+  }
+  .tab-on {
+    @apply bg-foreground text-background hover:text-background;
+  }
+  .code-block {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    @apply overflow-x-auto p-6 pr-24 font-mono text-[13px] leading-relaxed;
   }
 }
