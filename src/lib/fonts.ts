@@ -66,7 +66,6 @@ export interface FontItem {
   { name: "Permanent Marker", category: "Handwriting", weights: [400] },
   { name: "Patrick Hand", category: "Handwriting", weights: [400] },
 ];
-}
 
 export const FONTS: FontItem[] = [
   { name: "Inter", category: "Sans", weights: [400, 600, 800] },
