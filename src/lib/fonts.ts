@@ -231,10 +231,10 @@ export function fontUrl(f: FontItem): string {
   return `https://fonts.googleapis.com/css2?family=${fam}${w}&display=swap`;
 }
 
-export function allFontsUrl(): string {
+export function fontsUrl(list: FontItem[] = FONTS): string {
   return (
     "https://fonts.googleapis.com/css2?" +
-    FONTS.map((f) => {
+    list.map((f) => {
       const fam = f.name.replace(/ /g, "+");
       const w = f.weights.length > 1 || f.weights[0] !== 400 ? `:wght@${f.weights.join(";")}` : "";
       return `family=${fam}${w}`;

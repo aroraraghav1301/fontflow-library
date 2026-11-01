@@ -32,11 +32,16 @@ function Index() {
   const [open, setOpen] = useState<FontItem | null>(null);
 
   useEffect(() => {
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = allFontsUrl();
-    document.head.appendChild(l);
-    return () => l.remove();
+    // Load in small batches: one huge URL is rejected by Google Fonts.
+    const links: HTMLLinkElement[] = [];
+    for (let i = 0; i < FONTS.length; i += 15) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = fontsUrl(FONTS.slice(i, i + 15));
+      document.head.appendChild(l);
+      links.push(l);
+    }
+    return () => links.forEach((l) => l.remove());
   }, []);
 
   const list = useMemo(
@@ -93,6 +98,31 @@ function CodeDialog({ font, onClose }: { font: FontItem; onClose: () => void }) 
   const [lang, setLang] = useState<Lang>("javascript");
   const [copied, setCopied] = useState(false);
   const code = snippets(font)[lang];
+  const [dl, setDl] = useState<"idle" | "busy" | "err">("idle");
+
+  async function download() {
+    setDl("busy");
+    try {
+      // Ask for TTF (works on desktop) by using a plain user agent-free request.
+      const css = await (await fetch(fontUrl(font))).text();
+      const urls = [...css.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1]);
+      const src = urls[urls.length - 1];
+      if (!src) throw new Error("no font file");
+      const blob = await (await fetch(src)).blob();
+      const ext = src.split(".").pop()?.split("?")[0] || "woff2";
+      const a = document.createElement("a");
+      const u = URL.createObjectURL(blob);
+      a.href = u;
+      a.download = `${font.name.replace(/ /g, "")}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 30000);
+      setDl("idle");
+    } catch {
+      setDl("err");
+    }
+  }
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -122,7 +152,12 @@ function CodeDialog({ font, onClose }: { font: FontItem; onClose: () => void }) 
             className="absolute right-3 top-3 chip chip-on"
           >{copied ? "Copied!" : "Copy"}</button>
         </div>
-        <p className="p-4 text-sm text-muted-foreground">Step 1: paste the import snippet. Step 2: use <span className="font-mono text-foreground">'{font.name}'</span> in your CSS.</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <p className="text-sm text-muted-foreground">Step 1: paste the import snippet. Step 2: use <span className="font-mono text-foreground">'{font.name}'</span> in your CSS.</p>
+          <button onClick={download} disabled={dl === "busy"} className="chip chip-on">
+            {dl === "busy" ? "Downloading…" : dl === "err" ? "Try again" : "Download font"}
+          </button>
+        </div>
       </div>
     </div>
   );
