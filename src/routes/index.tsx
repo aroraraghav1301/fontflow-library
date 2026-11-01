@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CATS: ("All" | FontCategory)[] = ["All", "Sans", "Serif", "Display", "Mono", "Handwriting"];
+const CATS: ("All" | FontCategory)[] = ["All", "Sans", "Serif", "Display", "Mono", "Handwriting", "Scary", "Happy"];
 type Lang = "javascript" | "typescript" | "python" | "css";
 const LANGS: { id: Lang; label: string }[] = [
   { id: "javascript", label: "JavaScript" },

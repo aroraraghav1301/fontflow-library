@@ -1,4 +1,4 @@
-export type FontCategory = "Sans" | "Serif" | "Display" | "Mono" | "Handwriting";
+export type FontCategory = "Sans" | "Serif" | "Display" | "Mono" | "Handwriting" | "Scary" | "Happy";
 
 export interface FontItem {
   name: string;
@@ -107,6 +107,26 @@ export const FONTS: FontItem[] = [
   { name: "Homemade Apple", category: "Handwriting", weights: [400] },
   { name: "Permanent Marker", category: "Handwriting", weights: [400] },
   { name: "Patrick Hand", category: "Handwriting", weights: [400] },
+  { name: "Creepster", category: "Scary", weights: [400] },
+  { name: "Nosifer", category: "Scary", weights: [400] },
+  { name: "Eater", category: "Scary", weights: [400] },
+  { name: "Butcherman", category: "Scary", weights: [400] },
+  { name: "Frijole", category: "Scary", weights: [400] },
+  { name: "Rubik Wet Paint", category: "Scary", weights: [400] },
+  { name: "Metal Mania", category: "Scary", weights: [400] },
+  { name: "Sancreek", category: "Scary", weights: [400] },
+  { name: "Rye", category: "Scary", weights: [400] },
+  { name: "Smokum", category: "Scary", weights: [400] },
+  { name: "Baloo 2", category: "Happy", weights: [400, 600, 800] },
+  { name: "Chewy", category: "Happy", weights: [400] },
+  { name: "Comfortaa", category: "Happy", weights: [400, 600, 700] },
+  { name: "Luckiest Guy", category: "Happy", weights: [400] },
+  { name: "Bubblegum Sans", category: "Happy", weights: [400] },
+  { name: "Sniglet", category: "Happy", weights: [400, 800] },
+  { name: "Schoolbell", category: "Happy", weights: [400] },
+  { name: "Gloria Hallelujah", category: "Happy", weights: [400] },
+  { name: "Delius", category: "Happy", weights: [400] },
+  { name: "Pangolin", category: "Happy", weights: [400] },
 ];
 
 const FALLBACK: Record<FontCategory, string> = {
@@ -115,6 +135,8 @@ const FALLBACK: Record<FontCategory, string> = {
   Display: "sans-serif",
   Mono: "monospace",
   Handwriting: "cursive",
+  Scary: "cursive",
+  Happy: "cursive",
 };
 
 export function fontUrl(f: FontItem): string {
